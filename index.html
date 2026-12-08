@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Generador de QR</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>Generador de QR</h1>
+    <p class="subtitle">Escribe un texto o URL y obtén su código QR.</p>
+
+    <label for="text">Contenido</label>
+    <textarea id="text" rows="3" placeholder="https://ejemplo.com"></textarea>
+
+    <div class="row">
+      <div>
+        <label for="size">Tamaño (px)</label>
+        <input id="size" type="number" min="128" max="1024" step="32" value="256" />
+      </div>
+      <div>
+        <label for="ecl">Corrección de errores</label>
+        <select id="ecl">
+          <option value="L">Baja (L)</option>
+          <option value="M" selected>Media (M)</option>
+          <option value="Q">Alta (Q)</option>
+          <option value="H">Máxima (H)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="preview">
+      <canvas id="qr" hidden></canvas>
+      <p id="placeholder">El QR aparecerá aquí</p>
+      <p id="error" class="error" hidden></p>
+    </div>
+
+    <button id="download" disabled>Descargar PNG</button>
+  </main>
+
+  <script src="vendor/qrcode.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
