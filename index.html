@@ -11,9 +11,9 @@
     <h1>Generador de códigos</h1>
     <p class="subtitle">Escribe un texto y obtén su código QR o de barras.</p>
 
-    <div class="tabs" role="tablist">
-      <button type="button" role="tab" class="tab active" data-mode="qr" aria-selected="true">Código QR</button>
-      <button type="button" role="tab" class="tab" data-mode="barcode" aria-selected="false">Código de barras</button>
+    <div class="tabs" role="group" aria-label="Tipo de código">
+      <button type="button" class="tab active" data-mode="qr" aria-pressed="true">Código QR</button>
+      <button type="button" class="tab" data-mode="barcode" aria-pressed="false">Código de barras</button>
     </div>
 
     <label for="text">Contenido</label>
