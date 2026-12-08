@@ -20,6 +20,10 @@ y visita http://localhost:8000.
 - Alto de barras configurable y opción de mostrar el texto debajo.
 - Descarga en PNG.
 
+## Documentación
+
+Ver [docs/DOCUMENTACION.md](docs/DOCUMENTACION.md) para el detalle de formatos, cómo funciona el código y cómo añadir formatos nuevos.
+
 ## Dependencias
 
 - [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) v1.4.4 (MIT), incluida en `vendor/`.
