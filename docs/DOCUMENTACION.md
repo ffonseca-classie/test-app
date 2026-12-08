@@ -64,10 +64,10 @@ input / cambio de pestaña
 
 Funciones principales de `app.js`:
 
-- **`drawQr(text)`**: genera la matriz QR (con la versión elegida automáticamente) y pinta cada módulo, dejando un margen de 4 módulos. Devuelve un mensaje de error si el texto es demasiado largo.
-- **`drawBarcode(text)`**: llama a `JsBarcode` con el formato elegido. Usa la opción `valid` para detectar contenido no válido y devuelve el mensaje de error correspondiente.
+- **`drawQr(text)`**: genera la matriz QR (con la versión elegida automáticamente) y pinta cada módulo con un número entero de píxeles, centrado y con un margen de al menos 4 módulos. Devuelve un mensaje de error si el texto no cabe en un QR o si, con el tamaño elegido, cada módulo mediría menos de 2 px.
+- **`drawBarcode(text)`**: valida antes el contenido de CODE128 (solo ASCII) y CODE39 (sin minúsculas), porque JsBarcode los acepta pero cambia los datos. Después dibuja con `JsBarcode` en un canvas temporal, usa la opción `valid` para detectar contenido no válido, rechaza códigos de más de 4096 px de ancho y solo entonces copia el resultado al canvas visible.
 - **`setMode(mode)`**: cambia de pestaña, muestra u oculta las opciones de cada modo y vuelve a renderizar.
-- **Descarga**: convierte el canvas a PNG con `canvas.toDataURL()`. El archivo se llama `qr.png` o `codigo-barras-<formato>.png`.
+- **Descarga**: convierte el canvas a PNG con `canvas.toBlob()`. El archivo se llama `qr.png` o `codigo-barras-<formato>.png`.
 
 ## Tareas habituales
 
@@ -118,4 +118,6 @@ No hay tests automatizados. Antes de fusionar un cambio, comprueba al menos:
 
 - Solo exporta en PNG (no hay SVG).
 - Los colores son fijos: negro sobre blanco.
-- La capacidad del QR depende del nivel de corrección: con H cabe menos texto que con L.
+- La capacidad del QR depende del nivel de corrección (con H cabe menos texto que con L) y del tamaño: los textos largos necesitan un tamaño mayor.
+- Los códigos de barras no pueden superar los 4096 px de ancho (unos 180 caracteres en CODE128).
+- El contenido se codifica tal cual, incluidos los espacios al principio y al final.

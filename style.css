@@ -41,14 +41,15 @@ textarea { resize: vertical; }
 .preview {
   display: grid;
   place-items: center;
+  overflow-x: auto; /* los códigos anchos se desplazan en vez de reducirse */
   min-height: 220px;
   border: 1px dashed #d1d5db;
   border-radius: 8px;
   margin-bottom: 14px;
-  padding: 12px;
+  padding: 12px 0;
 }
 
-.preview canvas { max-width: 100%; height: auto; }
+.preview canvas { justify-self: safe center; }
 #placeholder { color: #9ca3af; }
 .error { color: #b91c1c; }
 
