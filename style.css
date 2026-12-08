@@ -65,3 +65,39 @@ button {
 }
 
 button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  background: #f3f4f6;
+  border-radius: 10px;
+  margin-bottom: 18px;
+}
+
+.tabs .tab {
+  background: transparent;
+  color: #6b7280;
+  padding: 8px;
+}
+
+.tabs .tab.active {
+  background: #fff;
+  color: #111827;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.check input { width: auto; margin: 0; }
+
+.hint { margin: 0 0 14px; font-size: 0.8rem; color: #6b7280; }
+
+[hidden] { display: none !important; }

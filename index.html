@@ -3,18 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Generador de QR</title>
+  <title>Generador de QR y códigos de barras</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="card">
-    <h1>Generador de QR</h1>
-    <p class="subtitle">Escribe un texto o URL y obtén su código QR.</p>
+    <h1>Generador de códigos</h1>
+    <p class="subtitle">Escribe un texto y obtén su código QR o de barras.</p>
+
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" class="tab active" data-mode="qr" aria-selected="true">Código QR</button>
+      <button type="button" role="tab" class="tab" data-mode="barcode" aria-selected="false">Código de barras</button>
+    </div>
 
     <label for="text">Contenido</label>
     <textarea id="text" rows="3" placeholder="https://ejemplo.com"></textarea>
 
-    <div class="row">
+    <div id="qr-options" class="row">
       <div>
         <label for="size">Tamaño (px)</label>
         <input id="size" type="number" min="128" max="1024" step="32" value="256" />
@@ -30,9 +35,34 @@
       </div>
     </div>
 
+    <div id="barcode-options" hidden>
+      <div class="row">
+        <div>
+          <label for="format">Formato</label>
+          <select id="format">
+            <option value="CODE128" selected>CODE128 (texto libre)</option>
+            <option value="CODE39">CODE39</option>
+            <option value="EAN13">EAN-13</option>
+            <option value="EAN8">EAN-8</option>
+            <option value="UPC">UPC-A</option>
+            <option value="ITF14">ITF-14</option>
+          </select>
+        </div>
+        <div>
+          <label for="height">Alto de barras (px)</label>
+          <input id="height" type="number" min="30" max="300" step="10" value="100" />
+        </div>
+      </div>
+      <label class="check">
+        <input id="show-text" type="checkbox" checked />
+        Mostrar texto debajo
+      </label>
+      <p id="format-hint" class="hint"></p>
+    </div>
+
     <div class="preview">
-      <canvas id="qr" hidden></canvas>
-      <p id="placeholder">El QR aparecerá aquí</p>
+      <canvas id="output" hidden></canvas>
+      <p id="placeholder">El código aparecerá aquí</p>
       <p id="error" class="error" hidden></p>
     </div>
 
@@ -40,6 +70,7 @@
   </main>
 
   <script src="vendor/qrcode.js"></script>
+  <script src="vendor/JsBarcode.all.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
