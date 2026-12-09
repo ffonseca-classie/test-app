@@ -1,0 +1,10 @@
+{
+  "name": "test-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "App sencilla para generar códigos QR y códigos de barras",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test"
+  }
+}

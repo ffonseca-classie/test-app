@@ -36,8 +36,12 @@ En EAN, UPC e ITF-14 el último dígito es el de control. Si lo omites, se calcu
 ```
 test-app/
 ├── index.html               # Interfaz: pestañas, formulario y vista previa
-├── app.js                   # Lógica de generación y descarga
+├── app.js                   # Interfaz: eventos, dibujo en el canvas y descarga
+├── lib.js                   # Funciones puras (sin DOM), compartidas con los tests
 ├── style.css                # Estilos
+├── package.json             # Script `npm test`
+├── test/
+│   └── lib.test.js          # Tests unitarios de lib.js
 ├── vendor/
 │   ├── qrcode.js            # qrcode-generator v1.4.4 (MIT)
 │   └── JsBarcode.all.min.js # JsBarcode v3.11.6 (MIT)
@@ -103,9 +107,21 @@ cp package/dist/JsBarcode.all.min.js vendor/
 
 Actualiza la versión indicada en el README y en este documento.
 
+## Tests unitarios
+
+`lib.js` reúne la lógica que no depende del navegador: `clampInt` (lectura de los campos numéricos), `qrLayout` (tamaño y posición de los módulos del QR) y `barcodeTextAllowed` (comprobaciones previas a JsBarcode). Funciona como script en el navegador (`window.CodeLib`) y como módulo en Node.
+
+Los tests están en `test/` y usan el runner nativo de Node (`node:test`), sin dependencias:
+
+```bash
+npm test
+```
+
+Si añades lógica que no necesite el DOM, ponla en `lib.js` y añade su test en `test/`.
+
 ## Pruebas manuales
 
-No hay tests automatizados. Antes de fusionar un cambio, comprueba al menos:
+Los tests no cubren el dibujo en el canvas ni la interfaz. Antes de fusionar un cambio, comprueba al menos:
 
 - [ ] Un QR con caracteres especiales (`https://ejemplo.com/ñandú`) se lee con la cámara del móvil.
 - [ ] CODE128, EAN-13 y CODE39 con los ejemplos de la tabla se leen correctamente.

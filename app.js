@@ -31,10 +31,11 @@ const MAX_BARCODE_WIDTH = 4096; // px; por encima, los navegadores no pueden dib
 
 let mode = 'qr';
 
+const { clampInt, qrLayout, barcodeTextAllowed } = CodeLib;
+
 // Lee un campo numérico como entero dentro de [min, max]; vacío o no numérico → def.
 function readNumber(el, min, max, def) {
-  const n = parseInt(el.value, 10);
-  return Number.isNaN(n) ? def : Math.min(max, Math.max(min, n));
+  return clampInt(el.value, min, max, def);
 }
 
 function showResult(ok, message) {
@@ -61,13 +62,12 @@ function drawQr(text) {
 
   const size = readNumber(sizeEl, 128, 1024, 256);
   const modules = qr.getModuleCount();
-  const quiet = 4; // margen estándar en módulos
   // Módulos de un número entero de píxeles: si no, quedan desiguales y el QR puede no leerse.
-  const cell = Math.floor(size / (modules + quiet * 2));
-  if (cell < 2) {
+  const layout = qrLayout(size, modules);
+  if (!layout) {
     return 'El texto es demasiado largo para este tamaño: aumenta el tamaño o acorta el texto.';
   }
-  const offset = Math.floor((size - cell * modules) / 2);
+  const { cell, offset } = layout;
 
   canvas.width = size;
   canvas.height = size;
@@ -88,10 +88,7 @@ function drawQr(text) {
 function drawBarcode(text) {
   const format = formatEl.value;
   const invalid = `El contenido no es válido para ${formatEl.selectedOptions[0].text}. ${FORMAT_HINTS[format]}`;
-  // JsBarcode acepta en CODE128 letras como «É» o «Ñ» (las usa como códigos de control
-  // internos) y en CODE39 pasa las minúsculas a mayúsculas: ambos cambian el contenido.
-  if (format === 'CODE128' && !/^[\x00-\x7F]+$/.test(text)) return invalid;
-  if (format === 'CODE39' && /[a-z]/.test(text)) return invalid;
+  if (!barcodeTextAllowed(format, text)) return invalid;
 
   // Se dibuja en un canvas temporal: si pasa del tamaño máximo del navegador queda
   // inservible, y reutilizar el canvas visible haría salir en negro el siguiente código.
