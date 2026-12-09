@@ -20,6 +20,14 @@ y visita http://localhost:8000.
 - Alto de barras configurable y opción de mostrar el texto debajo.
 - Descarga en PNG.
 
+## Tests
+
+Requieren Node.js 18 o superior y no tienen dependencias:
+
+```bash
+npm test
+```
+
 ## Documentación
 
 Ver [docs/DOCUMENTACION.md](docs/DOCUMENTACION.md) para el detalle de formatos, cómo funciona el código y cómo añadir formatos nuevos.
